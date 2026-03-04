@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поздравление с 8 марта</title>
+    <style>
+        body {
+            background: #fce4ec;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255,105,180,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #c71585;
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ffb6c1;
+            border-radius: 25px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        #output {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 20px;
+            background: #fff0f5;
+            text-align: center;
+            font-size: 24px;
+            color: #c71585;
+            border: 3px dashed #ff69b4;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌷 Создай поздравление 🌷</h1>
+        
+        <input type="text" id="name" placeholder="Введи имя" value="Любимая">
+        
+        <select id="role">
+            <option value="мама">Мама</option>
+            <option value="сестра">Сестра</option>
+            <option value="подруга">Подруга</option>
+            <option value="бабушка">Бабушка</option>
+        </select>
+        
+        <button onclick="generate()">Создать поздравление 💐</button>
+        
+        <div id="output">Здесь появится поздравление ✨</div>
+    </div>
+
+    <script>
+        // Простой массив комплиментов
+        let compliments = [
+            "Ты самая добрая",
+            "Ты самая красивая",
+            "Ты самая нежная",
+            "Ты лучше всех",
+            "Ты прекрасна"
+        ];
+
+        function generate() {
+            // Получаем значения
+            let name = document.getElementById('name').value;
+            let role = document.getElementById('role').value;
+            
+            // Если имя пустое
+            if (name == '') {
+                name = 'дорогая';
+            }
+            
+            // Случайный комплимент
+            let randomIndex = Math.floor(Math.random() * compliments.length);
+            let compliment = compliments[randomIndex];
+            
+            // Создаем поздравление (простое сложение строк, никаких обратных кавычек!)
+            let message = 'С 8 марта, ' + role + ' ' + name + '! ' + compliment + '! 🌸';
+            
+            // Показываем результат
+            document.getElementById('output').innerHTML = message;
+            
+            // Проверка в консоли
+            console.log('Поздравление создано:', message);
+        }
+    </script>
+</body>
+</html>
